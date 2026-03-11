@@ -1,1 +1,157 @@
-/* Add application styles & imports to this file! */
+:root {
+  --primary: #dd0031;
+  --primary-dark: #a50024;
+  --secondary: #1565c0;
+  --bg-sidebar: #1a1a2e;
+  --bg-card: #ffffff;
+  --bg-main: #f0f2f5;
+  --bg-code: #0d1117;
+  --text-primary: #1a1a1a;
+  --text-secondary: #6b7280;
+  --border: #e5e7eb;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* ── Lesson Layout ────────────────────────────────────────── */
+.lesson-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.lesson-header { margin-bottom: 32px; }
+.lesson-header h1 { font-size: 30px; font-weight: 700; margin-bottom: 8px; }
+.lesson-header .subtitle { font-size: 16px; color: var(--text-secondary); }
+
+.lesson-section {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.lesson-section h2 { font-size: 19px; font-weight: 600; margin-bottom: 14px; }
+.lesson-section h3 { font-size: 15px; font-weight: 600; margin: 14px 0 8px; }
+.lesson-section p  { color: var(--text-secondary); margin-bottom: 10px; line-height: 1.7; }
+.lesson-section ul, .lesson-section ol { color: var(--text-secondary); padding-left: 22px; margin-bottom: 10px; }
+.lesson-section li { margin-bottom: 5px; line-height: 1.6; }
+
+.demo-section {
+  background: linear-gradient(135deg, #fff8f8 0%, #f8f0ff 100%);
+  border: 2px solid rgba(221, 0, 49, 0.2);
+}
+.demo-section h2 { color: var(--primary); }
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-primary   { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary { background: var(--secondary); color: white; }
+.btn-secondary:hover { filter: brightness(0.9); }
+.btn-outline   { background: transparent; border: 1px solid var(--border); color: var(--text-primary); }
+.btn-outline:hover { background: var(--bg-main); }
+.btn-success   { background: var(--success); color: white; }
+.btn-danger    { background: var(--danger); color: white; }
+.btn-sm        { padding: 5px 10px; font-size: 13px; }
+.btn:disabled  { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Form controls ────────────────────────────────────────── */
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+
+.form-control {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+  background: white;
+  color: var(--text-primary);
+}
+.form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(221,0,49,0.1); }
+.form-control.invalid { border-color: var(--danger); }
+.error-msg { font-size: 12px; color: var(--danger); margin-top: 4px; }
+
+/* ── Output box ───────────────────────────────────────────── */
+.output-box {
+  background: #f8f9fa;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 14px;
+  min-height: 42px;
+  color: var(--text-primary);
+}
+
+/* ── Alert boxes ──────────────────────────────────────────── */
+.alert { padding: 12px 16px; border-radius: 6px; margin-bottom: 14px; font-size: 14px; }
+.alert-info    { background: #eff6ff; border-left: 4px solid var(--secondary); color: #1e40af; }
+.alert-warning { background: #fffbeb; border-left: 4px solid var(--warning); color: #92400e; }
+.alert-success { background: #f0fdf4; border-left: 4px solid var(--success); color: #14532d; }
+
+/* ── Badges / chips ───────────────────────────────────────── */
+.badge { padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: 500; }
+.badge-primary   { background: #fde8e8; color: var(--primary); }
+.badge-secondary { background: #e8f0fe; color: var(--secondary); }
+.badge-success   { background: #dcfce7; color: var(--success); }
+
+/* ── Grid helpers ─────────────────────────────────────────── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+/* ── Lesson nav ───────────────────────────────────────────── */
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.lesson-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: white;
+  color: var(--text-primary);
+  text-decoration: none;
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.lesson-nav a:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.lesson-nav a.next  { background: var(--primary); color: white; }
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
